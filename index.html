@@ -1,1 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talleres y Devocionales de Autosuficiencia</title>
+    <style>
+        :root {
+            --primary: #004b6b;
+            --secondary: #007399;
+            --bg: #eef3f7;
+            --card-bg: #ffffff;
+            --text: #2c353d;
+            --muted: #5c6b77;
+            --accent: #e3f1f7;
+            --border: #d5e0e8;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.55;
+        }
+        header {
+            background: linear-gradient(135deg, #003b54 0%, var(--primary) 55%, var(--secondary) 100%);
+            color: white;
+            padding: 2.5rem 1.25rem;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 59, 84, 0.18);
+        }
+        header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        header p {
+            margin: 0 auto;
+            max-width: 720px;
+            opacity: 0.94;
+            font-size: 1.02rem;
+        }
+        .container {
+            max-width: 1160px;
+            margin: 2.25rem auto 3rem auto;
+            padding: 0 1.25rem;
+        }
+        /* Tabla de reservas en vivo */
+        .agenda-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 2.75rem;
+            box-shadow: 0 6px 20px rgba(0, 45, 70, 0.06);
+        }
+        .agenda-box h2 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.35rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.65rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.94rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.8rem 0.9rem;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background-color: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        tbody tr:hover {
+            background-color: #f8fbfd;
+        }
+        .section-title {
+            color: var(--primary);
+            margin: 0 0 1.25rem 0;
+            font-size: 1.4rem;
+        }
+        /* Grid de Talleres */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 1.75rem;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 6px 18px rgba(0, 45, 70, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(0, 45, 70, 0.11);
+        }
+        .card-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            overflow: hidden;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border);
+        }
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .card-body {
+            padding: 1.4rem 1.5rem 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            border: 1px solid #c5dfec;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        .card h3 {
+            margin: 0 0 0.9rem 0;
+            color: var(--primary);
+            font-size: 1.18rem;
+            line-height: 1.35;
+        }
+        .card p {
+            margin: 0.45rem 0;
+            font-size: 0.91rem;
+            color: var(--text);
+        }
+        .card strong {
+            color: #102433;
+        }
+        .nota-especial {
+            background-color: #fff9eb;
+            border-left: 3px solid #e6a82e;
+            border-radius: 0 6px 6px 0;
+            padding: 0.6rem 0.75rem;
+            font-size: 0.84rem;
+            color: #5a4310;
+            margin-top: 0.85rem;
+        }
+        .btn-reservar {
+            margin-top: 1.35rem;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+        .btn-reservar:hover {
+            background-color: var(--secondary);
+        }
+        .btn-reservar:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+        /* Modal / Formulario */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 29, 43, 0.65);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 490px;
+            position: relative;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+        }
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1.25rem;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--muted);
+        }
+        .close:hover {
+            color: #111;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.65rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.98rem;
+        }
+        .form-group input:focus {
+            outline: 2px solid rgba(0, 115, 153, 0.25);
+            border-color: var(--secondary);
+        }
+        .aviso-aviso {
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin-top: 0.65rem;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Talleres y Devocionales de Autosuficiencia</h1>
+    <p>Catálogo de capacitaciones y calendario compartido para líderes de Barrio y Estaca</p>
+</header>
+
+<div class="container">
+
+    <!-- SECCIÓN CALENDARIO COMPARTIDO -->
+    <section class="agenda-box">
+        <h2>Fechas y Capillas ya propuestas por otros líderes</h2>
+        <p style="font-size: 0.92rem; margin-top: 0; color: var(--muted);">
+            Revise esta lista antes de agendar para evitar solapamientos en fechas y ubicaciones.
+        </p>
+        <div style="overflow-x:auto;">
+            <table id="tabla-reservas">
+                <thead>
+                    <tr>
+                        <th>Fecha Sugerida</th>
+                        <th>Capilla / Lugar</th>
+                        <th>Taller o Devocional</th>
+                        <th>Unidad / Líder</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-reservas">
+                    <tr><td colspan="4" style="text-align:center; color:#666;">Cargando fechas agendadas...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CATÁLOGO DE TALLERES -->
+    <h2 class="section-title">Seleccione una opción para ver detalles o agendar</h2>
+    <div class="grid" id="catalogo"></div>
+
+</div>
+
+<!-- MODAL DE RESERVA -->
+<div class="modal" id="modalReserva">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h3 style="margin-top:0; color:var(--primary);">Agendar Fecha y Capilla</h3>
+        <form id="formReserva">
+            <div class="form-group">
+                <label>Actividad seleccionada:</label>
+                <input type="text" id="inputTaller" name="taller" readonly style="background:#f2f5f8;">
+            </div>
+            <div class="form-group">
+                <label>Su Nombre y Llamamiento (Ej. Obispo Pérez / Pte. Cuórum):</label>
+                <input type="text" id="inputLider" name="lider" required placeholder="Nombre y llamamiento">
+            </div>
+            <div class="form-group">
+                <label>Barrio o Estaca:</label>
+                <input type="text" id="inputUnidad" name="unidad" required placeholder="Ej. Barrio Manresa / Estaca Barcelona">
+            </div>
+            <div class="form-group">
+                <label>Capilla propuesta:</label>
+                <input type="text" id="inputCapilla" name="capilla" required placeholder="Nombre de la capilla (o 'Online' si aplica)">
+            </div>
+            <div class="form-group">
+                <label>Fecha sugerida:</label>
+                <input type="date" id="inputFecha" name="fecha" required>
+            </div>
+            <button type="submit" class="btn-reservar" id="btnEnviar">Confirmar y Enviar Propuesta</button>
+            <p class="aviso-aviso">Al enviar, la fecha aparecerá en la tabla superior y se notificará automáticamente a los misioneros de Autosuficiencia.</p>
+        </form>
+    </div>
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBf-pHZvgG-mf_TcBQZMvGSFLnJbOtSPV3P6urGVD4t4ww-JVBqXG8tviD-pEhpymQOw/exec";
+
+    const talleres = [
+        {
+            titulo: "Taller Acelerado Búsqueda de Empleo",
+            modalidad: "Únicamente presencial",
+            imagen: "./busqueda-de-empleo.png",
+            imagenAlt: "Búsqueda de Empleo",
+            proposito: "Proporcionar a los asistentes técnicas y recursos para acceder a las opciones de empleo. Conocer las estrategias de la competencia laboral, cómo elaborar un buen currículum, una presentación personal productiva y conseguir una entrevista adecuada. Este taller no suple el Grupo (curso) Buscar un mejor empleo de doce semanas, de hecho, este debe realizarse igualmente.",
+            duracion: "Taller empleo: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
+            beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo para la Educación reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
+            asistentes: "Miembros y amigos adultos (menores de 18 años con autorización paterna).",
+            nota: "Nota: Solo se contempla una actividad por estaca, o agrupando varias unidades en diferentes días, si la estaca es de grandes distancias entre unas unidades y otras."
+        },
+        {
+            titulo: "Taller de Educación y Orientación Académica",
+            modalidad: "Únicamente presencial",
+            imagen: "./orientacion-academica.png",
+            imagenAlt: "Orientación Académica",
+            proposito: "Mostrar a los jóvenes adultos las posibilidades y opciones académicas, costos y trámites (Universidades, Centros de formación). Mostrar la fe como motivo de acción y la confianza en el Señor a través de la obediencia.",
+            duracion: "Taller Educación y Orientación: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
+            beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
+            asistentes: "Jóvenes adultos solteros y Jóvenes adultos casados.",
+            nota: "Nota: Sólo se contempla una actividad por área geográfica. En la Misión de Barcelona se realiza conjuntamente con las cuatro estacas, y otro día diferente en el Distrito de Baleares."
+        },
+        {
+            titulo: "Devocional: BYU Pathway",
+            modalidad: "Únicamente presencial",
+            imagen: "./byu-pathway.png",
+            imagenAlt: "byu-pathway",
+            proposito: "Mostrar las opciones y posibilidades del programa BYU Pathway. Conocer los procesos, diferentes titulaciones y certificados disponibles, su utilidad y las posibilidades de convalidación.",
+            duracion: "10:00 a 14:00 (4 horas).",
+            beneficios: "Ideal para quien desee estudiar una carrera universitaria más económica a través de BYU-Idaho; muy válida para encontrar empleo y servir de puente a otra universidad.",
+            asistentes: "Todos los miembros a partir de 18 años.",
+            nota: "Nota: Solo se contempla una actividad por área geográfica. En la Misión de Barcelona se realiza conjuntamente con las cuatro estacas, y otro día diferente en el Distrito de Baleares."
+        },
+        {
+            titulo: "Devocional: Todos los Recursos de Bienestar y Autosuficiencia",
+            modalidad: "Preferentemente presencial",
+            imagen: "./bienestar-y-autosuficiencia.png",
+            imagenAlt: "Bienestar y Autosuficiencia",
+            proposito: "Mostrar todos los recursos disponibles para el Bienestar y la Autosuficiencia de los miembros: cómo se desarrollan, tiempos, quiénes los llevan a cabo, en qué consisten y a qué perfil de ayuda va mejor cada uno.",
+            duracion: "1 hora y media.",
+            beneficios: "Conocer en detalle los recursos disponibles para el bienestar y la autosuficiencia de miembros y amigos, y reconocer su capacidad de ayuda.",
+            asistentes: "Consejos de Barrio.",
+            nota: ""
+        },
+        {
+            titulo: "Taller al liderazgo: Formulario 'Plan de Autosuficiencia' y 'Guía del obispo'",
+            modalidad: "Presencial o Online",
+            imagen: "./plan-de-autosuficiencia.png",
+            imagenAlt: "Plan de Autosuficiencia y Guía del Obispo",
+            proposito: "Mostrar y enseñar cómo utilizar los dos formularios: 'Plan de Autosuficiencia' y 'Guía del obispo para el Plan de Autosuficiencia', tratando ejemplos prácticos de su uso tanto por el liderazgo como por los miembros necesitados.",
+            duracion: "1 hora y media.",
+            beneficios: "Los líderes del Barrio (Obispo, Pte. de Cuórum y Pta. Sociedad de Socorro) reconocen la importancia de estos formularios y cómo hacer un seguimiento eficaz.",
+            asistentes: "Presidencia de Cuórum de Élderes, Presidencia de Sociedad de Socorro (pueden asistir el Obispado y el Consejo de Barrio).",
+            nota: ""
+        },
+        {
+            titulo: "Plan familiar, de Barrio y de Estaca para emergencias (Mochila 72 horas)",
+            modalidad: "Únicamente presencial",
+            imagen: "./emergencia.png",
+            imagenAlt: "Emergencia y Mochila 72 horas",
+            proposito: "Aprender a elaborar un Plan de Emergencia Familiar, de Barrio y de Estaca. Preparar planes de evacuación, formar comités adecuados a la zona geográfica y ver ejemplos de mochilas de 72 horas según cada unidad familiar.",
+            duracion: "2 horas.",
+            beneficios: "Concienciar a los miembros sobre la necesidad de tener un Plan, siguiendo el consejo de las Autoridades Generales de la Iglesia y de las autoridades civiles de la Comunidad Europea.",
+            asistentes: "Todos los miembros.",
+            nota: ""
+        },
+        {
+            titulo: "Capacitación a Especialistas de Autosuficiencia de Estaca y Barrio",
+            modalidad: "Únicamente presencial",
+            imagen: "./especialistas-de-autosuficiencia.png",
+            imagenAlt: "Especialistas de Autosuficiencia",
+            proposito: "Mostrar con sumo detalle las responsabilidades de los Especialistas de Autosuficiencia de Barrio y Estaca, y cómo pueden ayudar y colaborar con el liderazgo y con el Consejo de Barrio.",
+            duracion: "1 hora y media.",
+            beneficios: "Conocer las asignaciones y cómo gestionarlas. Sentirse realizado viendo que a través de su conocimiento muchos pueden ser ayudados y consolados.",
+            asistentes: "Especialistas de Autosuficiencia de Barrio y Estaca.",
+            nota: ""
+        
+        },
+        {  
+            titulo: "Fondo Perpetuo Para la Educación",
+            modalidad: "Presencial o Online",
+            imagen: "./fpe.png",
+            imagenAlt: "fpe",
+            proposito: "Mostrar a los miembros el proceso, detalles y requisitos para optar a solicitar el préstamo del Fondo Perpetuo para la Educación.",
+            duracion: "1 hora.",
+            beneficios: "Conocer las posibilidades de obtener el Fondo Perpetuo para la Educación y utilizarlo en su educación académica profesional para alcanzar un mejor o nuevo empleo.",
+            asistentes: "Todos los miembros.",
+            nota: ""
+        }
+
+    ];
+
+    function escaparHTML(texto) {
+        return String(texto ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function renderizarCatalogo() {
+        const contenedor = document.getElementById("catalogo");
+        contenedor.innerHTML = "";
+
+        talleres.forEach(t => {
+            const notaHTML = t.nota
+                ? `<div class="nota-especial">${escaparHTML(t.nota)}</div>`
+                : "";
+
+            const tarjeta = document.createElement("div");
+            tarjeta.className = "card";
+            tarjeta.innerHTML = `
+                <div class="card-img-wrap">
+                    <img class="card-img" src="${escaparHTML(t.imagen)}" alt="${escaparHTML(t.imagenAlt)}" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <span class="badge">${escaparHTML(t.modalidad)}</span>
+                        <h3>${escaparHTML(t.titulo)}</h3>
+                       <p>📋 <strong>Propósito:</strong> ${escaparHTML(t.proposito)}</p>
+                        <p>🕒 <strong>Duración:</strong> ${escaparHTML(t.duracion)}</p>
+                       <p>🎯 <strong>Beneficios:</strong> ${escaparHTML(t.beneficios)}</p>
+                       <p>👥 <strong>Quiénes asisten:</strong> ${escaparHTML(t.asistentes)}</p>
+                        ${notaHTML}
+                    </div>
+                    <button type="button" class="btn-reservar">
+                        Proponer Fecha y Capilla
+                    </button>
+                </div>
+            `;
+
+            tarjeta.querySelector(".btn-reservar").addEventListener("click", function () {
+                abrirModal(t.titulo);
+            });
+
+            contenedor.appendChild(tarjeta);
+        });
+    }
+
+    function abrirModal(titulo) {
+        document.getElementById("inputTaller").value = titulo;
+        document.getElementById("modalReserva").style.display = "flex";
+    }
+
+    function cerrarModal() {
+        document.getElementById("modalReserva").style.display = "none";
+    }
+
+    window.addEventListener("click", function (event) {
+        const modal = document.getElementById("modalReserva");
+        if (event.target === modal) {
+            cerrarModal();
+        }
+    });
+
+    function cargarReservas() {
+        const tbody = document.getElementById("lista-reservas");
+
+        if (!SCRIPT_URL || SCRIPT_URL === "PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT") {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" style="text-align:center; color:#888;">
+                        Aún no hay fechas registradas (Pendiente conectar Google Sheets).
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        fetch(SCRIPT_URL)
+            .then(res => {
+                if (!res.ok) throw new Error("Error HTTP " + res.status);
+                return res.json();
+            })
+            .then(data => {
+                tbody.innerHTML = "";
+                if (!Array.isArray(data) || data.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" style="text-align:center; color:#666;">
+                                Aún no hay fechas reservadas. ¡Sé el primero en agendar!
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                data.forEach(fila => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                       <td>${escaparHTML(String(fila.fecha || "").split("T")[0].split("-").reverse().join("/"))}</td>
+                        <td>${escaparHTML(fila.capilla)}</td>
+                        <td>${escaparHTML(fila.taller)}</td>
+                        <td>${escaparHTML(fila.unidad)} (${escaparHTML(fila.lider)})</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            })
+            .catch(err => {
+                console.error("Error cargando reservas:", err);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align:center; color:#b00020;">
+                            No se pudieron cargar las fechas. Revisa la URL o permisos de Google Apps Script.
+                        </td>
+                    </tr>
+                `;
+            });
+    }
+
+    document.getElementById("formReserva").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        if (!SCRIPT_URL || SCRIPT_URL === "PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT") {
+            alert("Falta configurar el enlace de Google Sheets (SCRIPT_URL).");
+            return;
+        }
+
+        const btn = document.getElementById("btnEnviar");
+        btn.disabled = true;
+        btn.innerText = "Guardando propuesta...";
+
+        const datos = {
+            fecha: document.getElementById("inputFecha").value,
+            capilla: document.getElementById("inputCapilla").value.trim(),
+            taller: document.getElementById("inputTaller").value.trim(),
+            unidad: document.getElementById("inputUnidad").value.trim(),
+            lider: document.getElementById("inputLider").value.trim()
+        };
+
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(datos)
+        })
+            .then(res => {
+                if (!res.ok) throw new Error("Error HTTP " + res.status);
+                return res.json();
+            })
+            .then(() => {
+                alert("¡Propuesta registrada con éxito! Se ha enviado un aviso a los misioneros.");
+                cerrarModal();
+                document.getElementById("formReserva").reset();
+                cargarReservas();
+            })
+            .catch(err => {
+                console.error("Error guardando reserva:", err);
+                alert("Hubo un error al guardar. Inténtalo de nuevo.");
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.innerText = "Confirmar y Enviar Propuesta";
+            });
+    });
+
+    renderizarCatalogo();
+    cargarReservas();
+</script>
+
+</body>
+</html>
 
