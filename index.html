@@ -347,14 +347,18 @@
         }
         .btn-enlace {
             display: inline-block;
+            width: 100%;
             text-align: center;
             background-color: var(--primary);
             color: #ffffff;
             text-decoration: none;
+            border: none;
             padding: 0.6rem 0.9rem;
             border-radius: 6px;
             font-size: 0.9rem;
             font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
             transition: background-color 0.2s ease;
         }
         .btn-enlace:hover {
@@ -422,6 +426,65 @@
             color: var(--muted);
             margin-top: 0.65rem;
             margin-bottom: 0;
+        }
+
+        /* VISOR MODAL DE PRESENTACIONES DENTRO DE LA WEB */
+        .visor-presentacion-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 29, 43, 0.78);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .visor-presentacion-caja {
+            background: #ffffff;
+            width: 100%;
+            max-width: 960px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+        }
+        .visor-presentacion-barra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.85rem 1.25rem;
+            background: var(--primary);
+            color: #ffffff;
+        }
+        .visor-presentacion-barra h3 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+        .btn-cerrar-visor {
+            background: #ffffff;
+            color: var(--primary);
+            border: none;
+            border-radius: 6px;
+            padding: 0.45rem 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-cerrar-visor:hover {
+            background: var(--accent);
+        }
+        .visor-presentacion-marco {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #000000;
+        }
+        .visor-presentacion-marco iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
         }
     </style>
 </head>
@@ -501,7 +564,7 @@
         <div class="grid" id="catalogo"></div>
     </section>
 
-      <!-- PANEL 2: PRESENTACIONES DE AUTOSUFICIENCIA (ESPACIO PREPARADO PARA ENLACES POWERPOINT) -->
+    <!-- PANEL 2: PRESENTACIONES DE AUTOSUFICIENCIA (ESPACIO PREPARADO PARA ENLACES POWERPOINT) -->
     <section id="presentaciones-panel" class="panel-seccion">
         <div class="recursos-box">
             <h2 class="section-title" style="margin-bottom: 0.5rem;">Presentaciones de Autosuficiencia</h2>
@@ -516,7 +579,7 @@
                         <h4>Título de la Presentación</h4>
                         <p>Breve descripción del contenido del PowerPoint.</p>
                     </div>
-                    <a href="URL_DEL_POWERPOINT" target="_blank" rel="noopener noreferrer" class="btn-enlace">Abrir Presentación</a>
+                    <button type="button" class="btn-enlace" onclick="abrirVisorPresentacion('https://docs.google.com/presentation/d/ID_DEL_ARCHIVO/preview', 'Título de la Presentación')">Ver Presentación</button>
                 </li>
                 -->
                 <li class="recurso-item">
@@ -524,7 +587,7 @@
                         <h4>Recursos de Autosuficiencia JAS</h4>
                         <p>Lista de recursos y posibilidades profesionales y personales.</p>
                     </div>
-                    <a href="https://docs.google.com/presentation/d/1lUrr9Izpvsn-YdMP4PqFvfWv-wNf0Ssj/preview" target="_blank" rel="noopener noreferrer" class="btn-enlace">Ver Presentación</a>
+                    <button type="button" class="btn-enlace" onclick="abrirVisorPresentacion('https://docs.google.com/presentation/d/1lUrr9Izpvsn-YdMP4PqFvfWv-wNf0Ssj/preview', 'Recursos de Autosuficiencia JAS')">Ver Presentación</button>
                 </li>
             </ul>
         </div>
@@ -586,6 +649,19 @@
         </div>
     </section>
 
+</div>
+
+<!-- VISOR MODAL DE PRESENTACIONES -->
+<div id="visorPresentacion" class="visor-presentacion-modal" role="dialog" aria-modal="true" aria-labelledby="tituloVisorPresentacion">
+    <div class="visor-presentacion-caja">
+        <div class="visor-presentacion-barra">
+            <h3 id="tituloVisorPresentacion">Presentación</h3>
+            <button type="button" class="btn-cerrar-visor" onclick="cerrarVisorPresentacion()">Cerrar y volver</button>
+        </div>
+        <div class="visor-presentacion-marco">
+            <iframe id="iframePresentacion" src="" allowfullscreen></iframe>
+        </div>
+    </div>
 </div>
 
 <!-- MODAL DE RESERVA -->
@@ -752,6 +828,18 @@
         }
     }
 
+    // Visor interno de presentaciones
+    function abrirVisorPresentacion(urlPreview, titulo) {
+        document.getElementById("tituloVisorPresentacion").textContent = titulo || "Presentación";
+        document.getElementById("iframePresentacion").src = urlPreview;
+        document.getElementById("visorPresentacion").style.display = "flex";
+    }
+
+    function cerrarVisorPresentacion() {
+        document.getElementById("visorPresentacion").style.display = "none";
+        document.getElementById("iframePresentacion").src = "";
+    }
+
     // Función preparada para cargar noticias desde Google Sheets / Apps Script en el futuro
     function cargarNoticias() {
         const contenedor = document.getElementById("contenedor-noticias");
@@ -841,6 +929,17 @@
         const modal = document.getElementById("modalReserva");
         if (event.target === modal) {
             cerrarModal();
+        }
+        const visor = document.getElementById("visorPresentacion");
+        if (event.target === visor) {
+            cerrarVisorPresentacion();
+        }
+    });
+
+    window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            cerrarModal();
+            cerrarVisorPresentacion();
         }
     });
 
