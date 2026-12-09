@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Talleres y Devocionales de Autosuficiencia</title>
+    <title>Autosuficiencia y Bienestar</title>
     <style>
         :root {
             --primary: #004b6b;
@@ -26,51 +26,112 @@
             padding: 0;
             line-height: 1.55;
         }
+
+        /* 1. CABECERA */
         header {
             background: linear-gradient(135deg, #003b54 0%, var(--primary) 55%, var(--secondary) 100%);
             color: white;
-            padding: 2.5rem 1.25rem;
+            padding: 2.3rem 1.25rem;
             text-align: center;
             box-shadow: 0 4px 14px rgba(0, 59, 84, 0.18);
         }
         header h1 {
-            margin: 0 0 0.5rem 0;
-            font-size: 1.9rem;
+            margin: 0;
+            font-size: 2.05rem;
             font-weight: 700;
-            letter-spacing: -0.01em;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
         }
-        header p {
-            margin: 0 auto;
-            max-width: 720px;
-            opacity: 0.94;
-            font-size: 1.02rem;
-        }
+
         .container {
             max-width: 1160px;
-            margin: 2.25rem auto 3rem auto;
+            margin: 2rem auto 3.5rem auto;
             padding: 0 1.25rem;
         }
-        /* Tabla de reservas en vivo */
+
+        /* 2. SEGUNDA LÍNEA: NOTICIAS / NUEVA INFORMACIÓN */
+        .noticias-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--secondary);
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 20px rgba(0, 45, 70, 0.06);
+        }
+        .noticias-header {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 0.45rem 1.1rem;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin: 0 0 1rem 0;
+        }
+        .noticias-contenido {
+            font-size: 0.96rem;
+            color: var(--text);
+        }
+        .noticia-item {
+            padding: 0.65rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .noticia-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .noticia-fecha {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--secondary);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        /* 3. TERCERA LÍNEA: TALLERES Y DEVOCIONALES (GOOGLE SHEET EXISTENTE) */
         .agenda-box {
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-top: 4px solid var(--primary);
             border-radius: 12px;
             padding: 1.75rem;
-            margin-bottom: 2.75rem;
+            margin-bottom: 2.25rem;
             box-shadow: 0 6px 20px rgba(0, 45, 70, 0.06);
         }
-        .agenda-box h2 {
-            margin-top: 0;
-            color: var(--primary);
-            font-size: 1.35rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.65rem;
+        .agenda-banner {
+            background: linear-gradient(135deg, #003b54 0%, var(--primary) 100%);
+            color: #ffffff;
+            padding: 1.25rem 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 1.25rem;
         }
+        .agenda-banner h2 {
+            margin: 0 0 0.45rem 0;
+            font-size: 1.32rem;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+        .agenda-banner p {
+            margin: 0.25rem 0;
+            font-size: 0.98rem;
+        }
+        .enlace-catalogo-inline {
+            color: #9be0ff;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .enlace-catalogo-inline:hover {
+            color: #ffffff;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 1rem;
+            margin-top: 0.75rem;
             font-size: 0.94rem;
         }
         th, td {
@@ -86,12 +147,72 @@
         tbody tr:hover {
             background-color: #f8fbfd;
         }
+
+        /* 4. CUARTA LÍNEA: FILA DE 4 BOTONES PRINCIPALES */
+        .menu-botones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) {
+            .menu-botones {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 520px) {
+            .menu-botones {
+                grid-template-columns: 1fr;
+            }
+        }
+        .btn-seccion {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 1.15rem 1rem;
+            font-size: 1.02rem;
+            font-weight: 600;
+            line-height: 1.35;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 59, 84, 0.12);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 82px;
+        }
+        .btn-seccion:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        .btn-seccion.activo {
+            background-color: #002d42;
+            border-color: #66c2e8;
+            box-shadow: 0 6px 18px rgba(0, 59, 84, 0.24);
+        }
+
+        /* PANELES DESPLEGABLES DE CADA BOTÓN */
+        .panel-seccion {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+        .panel-seccion.visible {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .section-title {
             color: var(--primary);
             margin: 0 0 1.25rem 0;
             font-size: 1.4rem;
         }
-        /* Grid de Talleres */
+
+        /* Grid de Talleres (Botón 1) */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
@@ -187,6 +308,59 @@
             opacity: 0.65;
             cursor: not-allowed;
         }
+
+        /* Estilos para los otros 3 paneles (Presentaciones, Webs y Proyectos) */
+        .recursos-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--secondary);
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: 0 6px 20px rgba(0, 45, 70, 0.06);
+        }
+        .lista-enlaces {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1rem;
+        }
+        .recurso-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.15rem;
+            background-color: #f9fbfd;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .recurso-item h4 {
+            margin: 0 0 0.4rem 0;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+        .recurso-item p {
+            margin: 0 0 0.9rem 0;
+            font-size: 0.89rem;
+            color: var(--muted);
+        }
+        .btn-enlace {
+            display: inline-block;
+            text-align: center;
+            background-color: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.6rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+        .btn-enlace:hover {
+            background-color: var(--secondary);
+        }
+
         /* Modal / Formulario */
         .modal {
             display: none;
@@ -253,19 +427,41 @@
 </head>
 <body>
 
+<!-- 1. TÍTULO DE CABECERA -->
 <header>
-    <h1>Talleres y Devocionales de Autosuficiencia</h1>
-    <p>Catálogo de capacitaciones y calendario compartido para líderes de Barrio y Estaca</p>
+    <h1>AUTOSUFICIENCIA Y BIENESTAR</h1>
 </header>
 
 <div class="container">
 
-    <!-- SECCIÓN CALENDARIO COMPARTIDO -->
+    <!-- 2. SEGUNDA LÍNEA: NOTICIAS / NUEVA INFORMACIÓN (PREPARADO PARA APPS SCRIPT Y GOOGLE SHEET) -->
+    <section class="noticias-box" aria-labelledby="titulo-noticias">
+        <h2 id="titulo-noticias" class="noticias-header">NOTICIAS / NUEVA INFORMACIÓN:</h2>
+        <div id="contenedor-noticias" class="noticias-contenido">
+            <!-- Este contenido se actualizará automáticamente cuando conectes NOTICIAS_SCRIPT_URL -->
+            <p style="margin: 0; color: var(--muted);">
+                Espacio reservado para comunicados, avisos y novedades de Autosuficiencia y Bienestar.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. TERCERA LÍNEA: TALLERES Y DEVOCIONALES (MANTIENE CONEXIÓN ACTUAL CON GOOGLE SHEET) -->
     <section class="agenda-box">
-        <h2>Fechas y Capillas ya propuestas por otros líderes</h2>
+        <div class="agenda-banner">
+            <h2>TALLERES Y DEVOCIONALES DE AUTOSUFICIENCIA</h2>
+            <p><strong>Fechas y capillas ya propuestas por otros líderes.</strong></p>
+            <p>
+                Para sugerir una fecha, vaya al enlace:
+                <a href="#seccion-botones" class="enlace-catalogo-inline" onclick="activarSeccion('catalogo-panel'); return false;">
+                    “Catálogo de Talleres y Devocionales”
+                </a>
+            </p>
+        </div>
+
         <p style="font-size: 0.92rem; margin-top: 0; color: var(--muted);">
             Revise esta lista antes de agendar para evitar solapamientos en fechas y ubicaciones.
         </p>
+
         <div style="overflow-x:auto;">
             <table id="tabla-reservas">
                 <thead>
@@ -283,9 +479,111 @@
         </div>
     </section>
 
-    <!-- SECCIÓN CATÁLOGO DE TALLERES -->
-    <h2 class="section-title">Seleccione una opción para ver detalles o agendar</h2>
-    <div class="grid" id="catalogo"></div>
+    <!-- 4. CUARTA LÍNEA: CUATRO BOTONES PRINCIPALES -->
+    <nav id="seccion-botones" class="menu-botones" aria-label="Opciones de Autosuficiencia y Bienestar">
+        <button type="button" class="btn-seccion" data-panel="catalogo-panel" onclick="activarSeccion('catalogo-panel')">
+            Catálogo de Talleres y Devocionales
+        </button>
+        <button type="button" class="btn-seccion" data-panel="presentaciones-panel" onclick="activarSeccion('presentaciones-panel')">
+            Presentaciones de Autosuficiencia
+        </button>
+        <button type="button" class="btn-seccion" data-panel="webs-panel" onclick="activarSeccion('webs-panel')">
+            Webs importantes de Autosuficiencia
+        </button>
+        <button type="button" class="btn-seccion" data-panel="proyectos-panel" onclick="activarSeccion('proyectos-panel')">
+            Proyectos para el liderazgo
+        </button>
+    </nav>
+
+    <!-- PANEL 1: CATÁLOGO DE TALLERES Y DEVOCIONALES (LAS 8 OPCIONES CONFIGURADAS) -->
+    <section id="catalogo-panel" class="panel-seccion">
+        <h2 class="section-title">Catálogo de Talleres y Devocionales — Seleccione una opción para ver detalles o agendar</h2>
+        <div class="grid" id="catalogo"></div>
+    </section>
+
+    <!-- PANEL 2: PRESENTACIONES DE AUTOSUFICIENCIA (ESPACIO PREPARADO PARA ENLACES POWERPOINT) -->
+    <section id="presentaciones-panel" class="panel-seccion">
+        <div class="recursos-box">
+            <h2 class="section-title" style="margin-bottom: 0.5rem;">Presentaciones de Autosuficiencia</h2>
+            <p style="margin-top: 0; color: var(--muted);">
+                Materiales y presentaciones PowerPoint de apoyo para líderes, especialistas y miembros.
+            </p>
+            <ul class="lista-enlaces" id="lista-presentaciones">
+                <!--
+                EJEMPLO DE CÓMO AÑADIR UNA PRESENTACIÓN EN EL FUTURO:
+                <li class="recurso-item">
+                    <div>
+                        <h4>Título de la Presentación</h4>
+                        <p>Breve descripción del contenido del PowerPoint.</p>
+                    </div>
+                    <a href="URL_DEL_POWERPOINT" target="_blank" rel="noopener noreferrer" class="btn-enlace">Abrir Presentación</a>
+                </li>
+                -->
+                <li class="recurso-item">
+                    <div>
+                        <h4>Próximamente</h4>
+                        <p>Aquí se irán añadiendo los enlaces a las presentaciones de PowerPoint de Autosuficiencia y Bienestar.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- PANEL 3: WEBS IMPORTANTES DE AUTOSUFICIENCIA (ESPACIO PREPARADO PARA DIRECCIONES WEB) -->
+    <section id="webs-panel" class="panel-seccion">
+        <div class="recursos-box">
+            <h2 class="section-title" style="margin-bottom: 0.5rem;">Webs importantes de Autosuficiencia</h2>
+            <p style="margin-top: 0; color: var(--muted);">
+                Portales oficiales y herramientas en línea recomendadas para empleo, educación, finanzas y bienestar.
+            </p>
+            <ul class="lista-enlaces" id="lista-webs">
+                <!--
+                EJEMPLO DE CÓMO AÑADIR UNA DIRECCIÓN WEB EN EL FUTURO:
+                <li class="recurso-item">
+                    <div>
+                        <h4>Nombre del Sitio Web</h4>
+                        <p>Descripción breve de para qué sirve este enlace.</p>
+                    </div>
+                    <a href="https://ejemplo.org" target="_blank" rel="noopener noreferrer" class="btn-enlace">Visitar Web</a>
+                </li>
+                -->
+                <li class="recurso-item">
+                    <div>
+                        <h4>Próximamente</h4>
+                        <p>Aquí se irán añadiendo las direcciones web importantes de Autosuficiencia y Bienestar.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- PANEL 4: PROYECTOS PARA EL LIDERAZGO (ESPACIO PREPARADO PARA PRESENTACIONES Y WEBS) -->
+    <section id="proyectos-panel" class="panel-seccion">
+        <div class="recursos-box">
+            <h2 class="section-title" style="margin-bottom: 0.5rem;">Proyectos para el liderazgo</h2>
+            <p style="margin-top: 0; color: var(--muted);">
+                Iniciativas, presentaciones y recursos web destinados a los Consejos de Barrio y Estaca.
+            </p>
+            <ul class="lista-enlaces" id="lista-proyectos">
+                <!--
+                EJEMPLO DE CÓMO AÑADIR UN PROYECTO / ENLACE EN EL FUTURO:
+                <li class="recurso-item">
+                    <div>
+                        <h4>Nombre del Proyecto o Guía</h4>
+                        <p>Descripción breve del proyecto para el liderazgo.</p>
+                    </div>
+                    <a href="URL_DEL_RECURSO" target="_blank" rel="noopener noreferrer" class="btn-enlace">Ver Recurso</a>
+                </li>
+                -->
+                <li class="recurso-item">
+                    <div>
+                        <h4>Próximamente</h4>
+                        <p>Aquí se incluirán presentaciones PowerPoint y enlaces web de proyectos para el liderazgo.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
 
 </div>
 
@@ -322,7 +620,12 @@
 </div>
 
 <script>
+    // URL ACTUAL DE GOOGLE APPS SCRIPT PARA FECHAS Y CAPILLAS (FUNCIONANDO)
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBf-pHZvgG-mf_TcBQZMvGSFLnJbOtSPV3P6urGVD4t4ww-JVBqXG8tviD-pEhpymQOw/exec";
+
+    // URL FUTURA DE GOOGLE APPS SCRIPT PARA NOTICIAS / NUEVA INFORMACIÓN
+    // Cuando tengas el script de noticias en Google Sheets, pega su URL entre las comillas:
+    const NOTICIAS_SCRIPT_URL = "";
 
     const talleres = [
         {
@@ -401,9 +704,8 @@
             beneficios: "Conocer las asignaciones y cómo gestionarlas. Sentirse realizado viendo que a través de su conocimiento muchos pueden ser ayudados y consolados.",
             asistentes: "Especialistas de Autosuficiencia de Barrio y Estaca.",
             nota: ""
-        
         },
-        {  
+        {
             titulo: "Fondo Perpetuo Para la Educación",
             modalidad: "Presencial o Online",
             imagen: "./fpe.png",
@@ -414,7 +716,6 @@
             asistentes: "Todos los miembros.",
             nota: ""
         }
-
     ];
 
     function escaparHTML(texto) {
@@ -424,6 +725,67 @@
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#39;");
+    }
+
+    // Control de apertura/cierre de los 4 botones principales
+    function activarSeccion(panelId) {
+        const paneles = document.querySelectorAll(".panel-seccion");
+        const botones = document.querySelectorAll(".btn-seccion");
+        const panelObjetivo = document.getElementById(panelId);
+
+        if (!panelObjetivo) return;
+
+        const yaEstabaVisible = panelObjetivo.classList.contains("visible");
+
+        paneles.forEach(p => p.classList.remove("visible"));
+        botones.forEach(b => b.classList.remove("activo"));
+
+        // Si no estaba abierto, lo abrimos y marcamos su botón activo
+        if (!yaEstabaVisible) {
+            panelObjetivo.classList.add("visible");
+            const botonActivo = document.querySelector(`.btn-seccion[data-panel="${panelId}"]`);
+            if (botonActivo) {
+                botonActivo.classList.add("activo");
+            }
+            panelObjetivo.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+    }
+
+    // Función preparada para cargar noticias desde Google Sheets / Apps Script en el futuro
+    function cargarNoticias() {
+        const contenedor = document.getElementById("contenedor-noticias");
+        if (!NOTICIAS_SCRIPT_URL) return;
+
+        contenedor.innerHTML = `<p style="margin:0; color:#666;">Cargando noticias...</p>`;
+
+        fetch(NOTICIAS_SCRIPT_URL)
+            .then(res => {
+                if (!res.ok) throw new Error("Error HTTP " + res.status);
+                return res.json();
+            })
+            .then(data => {
+                if (!Array.isArray(data) || data.length === 0) {
+                    contenedor.innerHTML = `<p style="margin:0; color:var(--muted);">No hay noticias nuevas por el momento.</p>`;
+                    return;
+                }
+                contenedor.innerHTML = "";
+                data.forEach(item => {
+                    const div = document.createElement("div");
+                    div.className = "noticia-item";
+                    const fechaHTML = item.fecha
+                        ? `<span class="noticia-fecha">${escaparHTML(item.fecha)}</span>`
+                        : "";
+                    const tituloHTML = item.titulo
+                        ? `<strong>${escaparHTML(item.titulo)}: </strong>`
+                        : "";
+                    div.innerHTML = `${fechaHTML}${tituloHTML}${escaparHTML(item.texto || item.mensaje || "")}`;
+                    contenedor.appendChild(div);
+                });
+            })
+            .catch(err => {
+                console.error("Error cargando noticias:", err);
+                contenedor.innerHTML = `<p style="margin:0; color:#b00020;">No se pudieron cargar las noticias en este momento.</p>`;
+            });
     }
 
     function renderizarCatalogo() {
@@ -445,10 +807,10 @@
                     <div>
                         <span class="badge">${escaparHTML(t.modalidad)}</span>
                         <h3>${escaparHTML(t.titulo)}</h3>
-                       <p>📋 <strong>Propósito:</strong> ${escaparHTML(t.proposito)}</p>
+                        <p>📋 <strong>Propósito:</strong> ${escaparHTML(t.proposito)}</p>
                         <p>🕒 <strong>Duración:</strong> ${escaparHTML(t.duracion)}</p>
-                       <p>🎯 <strong>Beneficios:</strong> ${escaparHTML(t.beneficios)}</p>
-                       <p>👥 <strong>Quiénes asisten:</strong> ${escaparHTML(t.asistentes)}</p>
+                        <p>🎯 <strong>Beneficios:</strong> ${escaparHTML(t.beneficios)}</p>
+                        <p>👥 <strong>Quiénes asisten:</strong> ${escaparHTML(t.asistentes)}</p>
                         ${notaHTML}
                     </div>
                     <button type="button" class="btn-reservar">
@@ -516,7 +878,7 @@
                 data.forEach(fila => {
                     const tr = document.createElement("tr");
                     tr.innerHTML = `
-                       <td>${escaparHTML(String(fila.fecha || "").split("T")[0].split("-").reverse().join("/"))}</td>
+                        <td>${escaparHTML(String(fila.fecha || "").split("T")[0].split("-").reverse().join("/"))}</td>
                         <td>${escaparHTML(fila.capilla)}</td>
                         <td>${escaparHTML(fila.taller)}</td>
                         <td>${escaparHTML(fila.unidad)} (${escaparHTML(fila.lider)})</td>
@@ -581,10 +943,10 @@
             });
     });
 
+    cargarNoticias();
     renderizarCatalogo();
     cargarReservas();
 </script>
 
 </body>
 </html>
-
