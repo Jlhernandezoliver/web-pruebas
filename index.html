@@ -885,6 +885,40 @@
     }
 
     // Función preparada para cargar noticias desde Google Sheets / Apps Script en el futuro
+        function formatearFechaES(valorFecha) {
+        if (!valorFecha) return "";
+
+        let fechaObj = null;
+        const texto = String(valorFecha).trim();
+
+        // Si viene en formato dd/MM/yyyy o d/M/yyyy
+        const matchDMY = texto.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+        if (matchDMY) {
+            const dia = Number(matchDMY[1]);
+            const mes = Number(matchDMY[2]) - 1;
+            const anio = Number(matchDMY[3]);
+            fechaObj = new Date(anio, mes, dia);
+        } else {
+            // Si viene en otro formato (como "Fri Dec 11 2026 00:00:00 GMT+0100..." o ISO)
+            const parseada = new Date(texto);
+            if (!isNaN(parseada.getTime())) {
+                fechaObj = parseada;
+            }
+        }
+
+        if (!fechaObj || isNaN(fechaObj.getTime())) {
+            return texto;
+        }
+
+        return new Intl.DateTimeFormat("es-ES", {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        }).format(fechaObj);
+    }
+
+    // Función preparada para cargar noticias desde Google Sheets / Apps Script
     function cargarNoticias() {
         const contenedor = document.getElementById("contenedor-noticias");
         if (!NOTICIAS_SCRIPT_URL) return;
@@ -905,8 +939,9 @@
                 data.forEach(item => {
                     const div = document.createElement("div");
                     div.className = "noticia-item";
-                    const fechaHTML = item.fecha
-                        ? `<span class="noticia-fecha">${escaparHTML(item.fecha)}</span>`
+                    const fechaTexto = formatearFechaES(item.fecha);
+                    const fechaHTML = fechaTexto
+                        ? `<span class="noticia-fecha">${escaparHTML(fechaTexto)}</span>`
                         : "";
                     const tituloHTML = item.titulo
                         ? `<strong>${escaparHTML(item.titulo)}: </strong>`
