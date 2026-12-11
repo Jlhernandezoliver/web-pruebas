@@ -910,7 +910,7 @@
         }).format(fechaObj);
     }
 
-    // Función preparada para cargar noticias desde Google Sheets / Apps Script
+      // Función preparada para cargar noticias desde Google Sheets / Apps Script
     function cargarNoticias() {
         const contenedor = document.getElementById("contenedor-noticias");
         if (!NOTICIAS_SCRIPT_URL) return;
@@ -938,7 +938,15 @@
                     const tituloHTML = item.titulo
                         ? `<strong>${escaparHTML(item.titulo)}: </strong>`
                         : "";
-                    div.innerHTML = `${fechaHTML}${tituloHTML}${escaparHTML(item.texto || item.mensaje || "")}`;
+                    const textoHTML = escaparHTML(item.texto || item.mensaje || "");
+
+                    let enlaceHTML = "";
+                    const urlLimpia = item.enlace ? String(item.enlace).trim() : "";
+                    if (urlLimpia && /^https?:\/\//i.test(urlLimpia)) {
+                        enlaceHTML = ` <a href="${escaparHTML(urlLimpia)}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-left:0.4rem; font-weight:600; color:#005a87; text-decoration:underline;">Ver cartel / Más información</a>`;
+                    }
+
+                    div.innerHTML = `${fechaHTML}${tituloHTML}${textoHTML}${enlaceHTML}`;
                     contenedor.appendChild(div);
                 });
             })
@@ -947,6 +955,7 @@
                 contenedor.innerHTML = `<p style="margin:0; color:#b00020;">No se pudieron cargar las noticias en este momento.</p>`;
             });
     }
+
 
     function renderizarCatalogo() {
         const contenedor = document.getElementById("catalogo");
