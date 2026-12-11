@@ -35,7 +35,7 @@
             text-align: center;
             box-shadow: 0 4px 14px rgba(0, 59, 84, 0.18);
         }
-              header h1 {
+        header h1 {
             margin: 0;
             font-size: 2.05rem;
             font-weight: 700;
@@ -340,7 +340,7 @@
             grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
             gap: 1rem;
         }
-                .recurso-item {
+        .recurso-item {
             border: 1px solid var(--border);
             border-top: 4px solid var(--secondary);
             border-radius: 10px;
@@ -356,7 +356,7 @@
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(0, 45, 70, 0.1);
         }
-                 .recurso-img-wrap {
+        .recurso-img-wrap {
             width: 100%;
             height: 140px;
             background-color: #f8fbfd;
@@ -378,7 +378,6 @@
             display: block;
             border-radius: 5px;
         }
-
         .recurso-item h4 {
             margin: 0 0 0.4rem 0;
             color: var(--primary);
@@ -538,12 +537,12 @@
 <header>
     <h1>AUTOSUFICIENCIA Y BIENESTAR</h1>
 </header>
+
 <div class="portada-hero">
     <img src="./Portada-autosuficiencia.png" alt="Bienestar, autosuficiencia y ayuda humanitaria">
 </div>
 
 <div class="container">
-
 
     <!-- 2. SEGUNDA LÍNEA: NOTICIAS / NUEVA INFORMACIÓN (PREPARADO PARA APPS SCRIPT Y GOOGLE SHEET) -->
     <section class="noticias-box" aria-labelledby="titulo-noticias">
@@ -620,68 +619,77 @@
                 Materiales y presentaciones PowerPoint de apoyo para líderes, especialistas y miembros.
             </p>
             <ul class="lista-enlaces" id="lista-presentaciones">
-                <!--
-                EJEMPLO DE CÓMO AÑADIR UNA PRESENTACIÓN EN EL FUTURO:
                 <li class="recurso-item">
-                    <div>
-                        <h4>Título de la Presentación</h4>
-                        <p>Breve descripción del contenido del PowerPoint.</p>
+                    <div class="recurso-img-wrap">
+                        <img src="./Portada-autosuficiencia.png" alt="Recursos de Autosuficiencia JAS">
                     </div>
-                    <button type="button" class="btn-enlace" onclick="abrirVisorPresentacion('https://docs.google.com/presentation/d/ID_DEL_ARCHIVO/preview', 'Título de la Presentación')">Ver Presentación</button>
-                </li>
-                -->
-                <li class="recurso-item">
                     <div>
                         <h4>Recursos de Autosuficiencia JAS</h4>
                         <p>Lista de recursos y posibilidades profesionales y personales.</p>
                     </div>
                     <button type="button" class="btn-enlace" onclick="abrirVisorPresentacion('https://docs.google.com/presentation/d/1lUrr9Izpvsn-YdMP4PqFvfWv-wNf0Ssj/preview', 'Recursos de Autosuficiencia JAS')">Ver Presentación</button>
-               
                 </li>
-                                <li class="recurso-item">
+                <li class="recurso-item">
+                    <div class="recurso-img-wrap">
+                        <img src="./Portada-autosuficiencia.png" alt="Bienestar y Autosuficiencia. Líderes">
+                    </div>
                     <div>
                         <h4>Bienestar y Autosuficiencia. Líderes</h4>
                         <p>Ayudas para líderes de Autosuficiencia.</p>
                     </div>
                     <button type="button" class="btn-enlace" onclick="abrirVisorPresentacion('https://docs.google.com/presentation/d/1x0qRz0GkXD4fQH2C1pduTpQnb-OkUSDy/preview', 'Bienestar y Autosuficiencia. Líderes')">Ver Presentación</button>
                 </li>
-               <li class="recurso-item">
+                <li class="recurso-item">
+                    <div class="recurso-img-wrap">
+                        <img src="./Portada-autosuficiencia.png" alt="Fondo Perpetuo para la Educación">
+                    </div>
                     <div>
                         <h4>Fondo Perpetuo para la Educación</h4>
                         <p>Solicitud del FPE.</p>
                     </div>
                     <button type="button" class="btn-enlace" onclick="abrirVisorPresentacion('https://docs.google.com/presentation/d/1ivRA8iHVrHCjk7RnmPsnnInfRJsMs29m/preview', 'Fondo Perpetuo para la Educación')">Ver Presentación</button>
                 </li>
-                              <li class="recurso-item">
+                <li class="recurso-item">
+                    <div class="recurso-img-wrap">
+                        <img src="./Portada-autosuficiencia.png" alt="Mi Plan. Misioneros Retornados">
+                    </div>
                     <div>
                         <h4>Mi Plan. Misioneros Retornados</h4>
                         <p>Mostrar la importancia del programa Mi Plan.</p>
                     </div>
                     <button type="button" class="btn-enlace" onclick="abrirVisorPresentacion('https://docs.google.com/presentation/d/1ro1tqiV3g2ZGZ9VKpTrnornYx_WdaYzS/preview', 'Mi Plan. Misioneros Retornados')">Ver Presentación</button>
                 </li>
-                              <li class="recurso-item">
+                <li class="recurso-item">
+                    <div class="recurso-img-wrap">
+                        <img src="./Portada-autosuficiencia.png" alt="La Autosuficiencia y el Plan de Salvación">
+                    </div>
                     <div>
                         <h4>La Autosuficiencia y el Plan de Salvación</h4>
                         <p>Ser autosuficientes forma parte del Plan de Salvación.</p>
                     </div>
                     <button type="button" class="btn-enlace" onclick="abrirVisorPresentacion('https://docs.google.com/presentation/d/1icGzdwo2RUdDOPu5BrpOeyETwv420mfZ/preview', 'La Autosuficiencia y el Plan de Salvación')">Ver Presentación</button>
-                 </li>          
-                              <li class="recurso-item">                                
+                </li>
+                <li class="recurso-item">
+                    <div class="recurso-img-wrap">
+                        <img src="./Portada-autosuficiencia.png" alt="Respuesta ante Emergencias">
+                    </div>
                     <div>
                         <h4>Respuesta ante Emergencias</h4>
                         <p>Responder adecuadamente a las emergencias.</p>
                     </div>
                     <button type="button" class="btn-enlace" onclick="abrirVisorPresentacion('https://docs.google.com/presentation/d/1eRDLv5mI9xD4Hh8sXqKao2KrjrX-QjIS/preview', 'Respuesta ante emergencias')">Ver Presentación</button>
-            
-          </li>
-                              <li class="recurso-item">
+                </li>
+                <li class="recurso-item">
+                    <div class="recurso-img-wrap">
+                        <img src="./Portada-autosuficiencia.png" alt="Planes de Emergencia">
+                    </div>
                     <div>
                         <h4>Planes de Emergencia</h4>
                         <p>Importancia de tener planes de emergencia en Barrio y Estaca.</p>
                     </div>
                     <button type="button" class="btn-enlace" onclick="abrirVisorPresentacion('https://docs.google.com/presentation/d/1GTFtaYlTU1hgpIIosfo0Z--DQQyFwBUW/preview', 'Planes de Emergencia')">Ver Presentación</button>
-                 </li>
-             </ul>
+                </li>
+            </ul>
         </div>
     </section>
 
@@ -692,20 +700,18 @@
             <p style="margin-top: 0; color: var(--muted);">
                 Portales oficiales y herramientas en línea recomendadas para empleo, educación, finanzas y bienestar.
             </p>
-                       <ul class="lista-enlaces" id="lista-webs">
+            <ul class="lista-enlaces" id="lista-webs">
                 <li class="recurso-item">
-                    <div>
-                        <h4>Recursos de Bienestar y Autosuficiencia</h4>
-                        <p>Recursos para miembros y líderes.</p>
+                    <div class="recurso-img-wrap">
+                        <img src="./Portada-autosuficiencia.png" alt="Recursos de Bienestar y Autosuficiencia">
                     </div>
                     <div>
                         <h4>Recursos de Bienestar y Autosuficiencia</h4>
                         <p>Recursos para miembros y líderes.</p>
-                      <div>  
+                    </div>
                     <a href="https://europecentral.churchofjesuschrist.org/lifehelpeurope?lang=eng-ec" target="_blank" rel="noopener noreferrer" class="btn-enlace">Visitar Web</a>
                 </li>
             </ul>
-
         </div>
     </section>
 
@@ -717,17 +723,10 @@
                 Iniciativas, presentaciones y recursos web destinados a los Consejos de Barrio y Estaca.
             </p>
             <ul class="lista-enlaces" id="lista-proyectos">
-                <!--
-                EJEMPLO DE CÓMO AÑADIR UN PROYECTO / ENLACE EN EL FUTURO:
                 <li class="recurso-item">
-                    <div>
-                        <h4>Nombre del Proyecto o Guía</h4>
-                        <p>Descripción breve del proyecto para el liderazgo.</p>
+                    <div class="recurso-img-wrap">
+                        <img src="./Portada-autosuficiencia.png" alt="Próximamente proyectos para el liderazgo">
                     </div>
-                    <a href="URL_DEL_RECURSO" target="_blank" rel="noopener noreferrer" class="btn-enlace">Ver Recurso</a>
-                </li>
-                -->
-                <li class="recurso-item">
                     <div>
                         <h4>Próximamente</h4>
                         <p>Aquí se incluirán presentaciones PowerPoint y enlaces web de proyectos para el liderazgo.</p>
@@ -789,7 +788,6 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBf-pHZvgG-mf_TcBQZMvGSFLnJbOtSPV3P6urGVD4t4ww-JVBqXG8tviD-pEhpymQOw/exec";
 
     // URL FUTURA DE GOOGLE APPS SCRIPT PARA NOTICIAS / NUEVA INFORMACIÓN
-    // Cuando tengas el script de noticias en Google Sheets, pega su URL entre las comillas:
     const NOTICIAS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpWs8VOar2Qr_L5UZyndmy739xepp09kytPrvxxjgD2qIR4TFX_Lq3_DN-m_-wkmZe/exec";
 
     const talleres = [
@@ -929,7 +927,7 @@
     }
 
     // Función preparada para cargar noticias desde Google Sheets / Apps Script en el futuro
-        function formatearFechaES(valorFecha) {
+    function formatearFechaES(valorFecha) {
         if (!valorFecha) return "";
 
         let fechaObj = null;
@@ -962,7 +960,7 @@
         }).format(fechaObj);
     }
 
-      // Función preparada para cargar noticias desde Google Sheets / Apps Script
+    // Función preparada para cargar noticias desde Google Sheets / Apps Script
     function cargarNoticias() {
         const contenedor = document.getElementById("contenedor-noticias");
         if (!NOTICIAS_SCRIPT_URL) return;
@@ -1007,7 +1005,6 @@
                 contenedor.innerHTML = `<p style="margin:0; color:#b00020;">No se pudieron cargar las noticias en este momento.</p>`;
             });
     }
-
 
     function renderizarCatalogo() {
         const contenedor = document.getElementById("catalogo");
