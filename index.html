@@ -31,7 +31,7 @@
         header {
             background: linear-gradient(135deg, #003b54 0%, var(--primary) 55%, var(--secondary) 100%);
             color: white;
-            padding: 2.3rem 1.25rem;
+            padding: 2.2rem 1.25rem;
             text-align: center;
             box-shadow: 0 4px 14px rgba(0, 59, 84, 0.18);
         }
@@ -41,6 +41,17 @@
             font-weight: 700;
             letter-spacing: 0.03em;
             text-transform: uppercase;
+        }
+        .header-aviso {
+            margin: 0.75rem auto 0 auto;
+            max-width: 780px;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            color: #e6f4fa;
+            font-weight: 400;
+        }
+        .header-aviso p {
+            margin: 0.2rem 0;
         }
 
         .portada-hero {
@@ -184,8 +195,8 @@
             color: #ffffff;
             border: 2px solid transparent;
             border-radius: 10px;
-            padding: 1.15rem 1rem;
-            font-size: 1.02rem;
+            padding: 1.05rem 1rem;
+            font-size: 1rem;
             font-weight: 600;
             line-height: 1.35;
             cursor: pointer;
@@ -193,9 +204,15 @@
             box-shadow: 0 4px 12px rgba(0, 59, 84, 0.12);
             transition: all 0.2s ease;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 82px;
+            gap: 0.45rem;
+            min-height: 98px;
+        }
+        .btn-seccion .btn-icono {
+            font-size: 1.55rem;
+            line-height: 1;
         }
         .btn-seccion:hover {
             background-color: var(--secondary);
@@ -224,6 +241,13 @@
             color: var(--primary);
             margin: 0 0 1.25rem 0;
             font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+        .section-title .titulo-icono {
+            font-size: 1.45rem;
+            line-height: 1;
         }
 
         /* Grid de Talleres (Botón 1) */
@@ -536,10 +560,14 @@
 <!-- 1. TÍTULO DE CABECERA -->
 <header>
     <h1>AUTOSUFICIENCIA Y BIENESTAR</h1>
+    <div class="header-aviso">
+        <p>Esta NO es una web oficial de La Iglesia de Jesucristo de los Santos de los Últimos Días.</p>
+        <p>Es una web de ayuda creada por los Misioneros locales de servicios humanitarios y de autosuficiencia.</p>
+    </div>
 </header>
 
 <div class="portada-hero">
-    <img src="./Autosuficiencia-y-Plan-de-Salvacion.png" alt="Bienestar, autosuficiencia y ayuda humanitaria">
+    <img src="./Autosuficiencia-y-Plan-de-Salvacion.png" onerror="this.onerror=null; this.src='./Portada-autosuficiencia.png';" alt="Bienestar, autosuficiencia y ayuda humanitaria">
 </div>
 
 <div class="container">
@@ -589,32 +617,42 @@
         </div>
     </section>
 
-    <!-- 4. CUARTA LÍNEA: CUATRO BOTONES PRINCIPALES -->
+    <!-- 4. CUARTA LÍNEA: CUATRO BOTONES PRINCIPALES CON ICONOS -->
     <nav id="seccion-botones" class="menu-botones" aria-label="Opciones de Autosuficiencia y Bienestar">
         <button type="button" class="btn-seccion" data-panel="catalogo-panel" onclick="activarSeccion('catalogo-panel')">
-            Catálogo de Talleres y Devocionales
+            <span class="btn-icono" aria-hidden="true">📅</span>
+            <span>Catálogo de Talleres y Devocionales</span>
         </button>
         <button type="button" class="btn-seccion" data-panel="presentaciones-panel" onclick="activarSeccion('presentaciones-panel')">
-            Presentaciones de Autosuficiencia
+            <span class="btn-icono" aria-hidden="true">📊</span>
+            <span>Presentaciones de Autosuficiencia</span>
         </button>
         <button type="button" class="btn-seccion" data-panel="webs-panel" onclick="activarSeccion('webs-panel')">
-            Webs importantes de Autosuficiencia
+            <span class="btn-icono" aria-hidden="true">🌐</span>
+            <span>Webs importantes de Autosuficiencia</span>
         </button>
         <button type="button" class="btn-seccion" data-panel="proyectos-panel" onclick="activarSeccion('proyectos-panel')">
-            Proyectos para el liderazgo
+            <span class="btn-icono" aria-hidden="true">🧭</span>
+            <span>Proyectos para el liderazgo</span>
         </button>
     </nav>
 
     <!-- PANEL 1: CATÁLOGO DE TALLERES Y DEVOCIONALES (LAS 8 OPCIONES CONFIGURADAS) -->
     <section id="catalogo-panel" class="panel-seccion">
-        <h2 class="section-title">Catálogo de Talleres y Devocionales — Seleccione una opción para ver detalles o agendar</h2>
+        <h2 class="section-title">
+            <span class="titulo-icono" aria-hidden="true">📅</span>
+            <span>Catálogo de Talleres y Devocionales — Seleccione una opción para ver detalles o agendar</span>
+        </h2>
         <div class="grid" id="catalogo"></div>
     </section>
 
-    <!-- PANEL 2: PRESENTACIONES DE AUTOSUFICIENCIA (ESPACIO PREPARADO PARA ENLACES POWERPOINT) -->
+    <!-- PANEL 2: PRESENTACIONES DE AUTOSUFICIENCIA -->
     <section id="presentaciones-panel" class="panel-seccion">
         <div class="recursos-box">
-            <h2 class="section-title" style="margin-bottom: 0.5rem;">Presentaciones de Autosuficiencia</h2>
+            <h2 class="section-title" style="margin-bottom: 0.5rem;">
+                <span class="titulo-icono" aria-hidden="true">📊</span>
+                <span>Presentaciones de Autosuficiencia</span>
+            </h2>
             <p style="margin-top: 0; color: var(--muted);">
                 Materiales y presentaciones PowerPoint de apoyo para líderes, especialistas y miembros.
             </p>
@@ -661,7 +699,7 @@
                 </li>
                 <li class="recurso-item">
                     <div class="recurso-img-wrap">
-                        <img src="./Autosuficiencia-y-Plan-de-Salvacion.png" alt="La Autosuficiencia y el Plan de Salvación">
+                        <img src="./Autosuficiencia-y-Plan-de-Salvacion.png" onerror="this.onerror=null; this.src='./Portada-autosuficiencia.png';" alt="La Autosuficiencia y el Plan de Salvación">
                     </div>
                     <div>
                         <h4>La Autosuficiencia y el Plan de Salvación</h4>
@@ -693,17 +731,20 @@
         </div>
     </section>
 
-    <!-- PANEL 3: WEBS IMPORTANTES DE AUTOSUFICIENCIA (ESPACIO PREPARADO PARA DIRECCIONES WEB) -->
+    <!-- PANEL 3: WEBS IMPORTANTES DE AUTOSUFICIENCIA -->
     <section id="webs-panel" class="panel-seccion">
         <div class="recursos-box">
-            <h2 class="section-title" style="margin-bottom: 0.5rem;">Webs importantes de Autosuficiencia</h2>
+            <h2 class="section-title" style="margin-bottom: 0.5rem;">
+                <span class="titulo-icono" aria-hidden="true">🌐</span>
+                <span>Webs importantes de Autosuficiencia</span>
+            </h2>
             <p style="margin-top: 0; color: var(--muted);">
                 Portales oficiales y herramientas en línea recomendadas para empleo, educación, finanzas y bienestar.
             </p>
             <ul class="lista-enlaces" id="lista-webs">
                 <li class="recurso-item">
                     <div class="recurso-img-wrap">
-                        <img src="./Web-recursos-autosufiencia.png" alt="Recursos de Bienestar y Autosuficiencia">
+                        <img src="./Web-recursos-autosuficiencia.png" alt="Recursos de Bienestar y Autosuficiencia">
                     </div>
                     <div>
                         <h4>Recursos de Bienestar y Autosuficiencia</h4>
@@ -715,22 +756,26 @@
         </div>
     </section>
 
-    <!-- PANEL 4: PROYECTOS PARA EL LIDERAZGO (ESPACIO PREPARADO PARA PRESENTACIONES Y WEBS) -->
+    <!-- PANEL 4: PROYECTOS PARA EL LIDERAZGO -->
     <section id="proyectos-panel" class="panel-seccion">
         <div class="recursos-box">
-            <h2 class="section-title" style="margin-bottom: 0.5rem;">Proyectos para el liderazgo</h2>
+            <h2 class="section-title" style="margin-bottom: 0.5rem;">
+                <span class="titulo-icono" aria-hidden="true">🧭</span>
+                <span>Proyectos para el liderazgo</span>
+            </h2>
             <p style="margin-top: 0; color: var(--muted);">
                 Iniciativas, presentaciones y recursos web destinados a los Consejos de Barrio y Estaca.
             </p>
             <ul class="lista-enlaces" id="lista-proyectos">
                 <li class="recurso-item">
                     <div class="recurso-img-wrap">
-                        <img src="./Autosuficiencia-y-Plan-de-Salvacion.png" alt="Próximamente proyectos para el liderazgo">
+                        <img src="./Proyecto-arquímedes.png" onerror="this.onerror=null; this.src='./Proyecto-arqu%C3%ADmedes.png';" alt="Proyecto Arquímedes">
                     </div>
                     <div>
-                        <h4>Próximamente</h4>
-                        <p>Aquí se incluirán presentaciones PowerPoint y enlaces web de proyectos para el liderazgo.</p>
+                        <h4>Proyecto Arquímedes</h4>
+                        <p>Presentación del proyecto para el liderazgo de Barrio y Estaca.</p>
                     </div>
+                    <button type="button" class="btn-enlace" onclick="abrirVisorPresentacion('https://docs.google.com/presentation/d/1GUqnbb_dZBHiGe245SMAjWLUW1ovwwjG/preview', 'Proyecto Arquímedes')">Ver Presentación</button>
                 </li>
             </ul>
         </div>
