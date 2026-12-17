@@ -186,7 +186,7 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 1rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
         @media (max-width: 900px) {
             .menu-botones {
@@ -232,6 +232,55 @@
             box-shadow: 0 6px 18px rgba(0, 59, 84, 0.24);
         }
 
+        /* ACCESO RÁPIDO A CADA TALLER / DEVOCIONAL (RECTÁNGULOS SUAVES) */
+        .acceso-rapido-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 14px rgba(0, 45, 70, 0.05);
+        }
+        .acceso-rapido-titulo {
+            margin: 0 0 0.75rem 0;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .acceso-rapido-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+            gap: 0.6rem;
+        }
+        .btn-ir-taller {
+            background-color: var(--accent);
+            color: var(--primary);
+            border: 1px solid #b5d5e6;
+            border-radius: 8px;
+            padding: 0.65rem 0.8rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            line-height: 1.3;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 48px;
+        }
+        .btn-ir-taller:hover {
+            background-color: #cce6f4;
+            border-color: var(--secondary);
+            color: #002d42;
+            transform: translateY(-1px);
+        }
+        .card-destacada {
+            outline: 3px solid var(--secondary);
+            box-shadow: 0 12px 28px rgba(0, 115, 153, 0.24);
+        }
+
         /* PANELES DESPLEGABLES DE CADA BOTÓN */
         .panel-seccion {
             display: none;
@@ -274,6 +323,7 @@
             justify-content: space-between;
             box-shadow: 0 6px 18px rgba(0, 45, 70, 0.06);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
+            scroll-margin-top: 24px;
         }
         .card:hover {
             transform: translateY(-4px);
@@ -647,6 +697,11 @@
 
     <!-- PANEL 1: CATÁLOGO DE TALLERES Y DEVOCIONALES -->
     <section id="catalogo-panel" class="panel-seccion">
+        <div class="acceso-rapido-box" aria-label="Acceso rápido a cada taller o devocional">
+            <p class="acceso-rapido-titulo">Acceso directo: pulse en cualquiera de las opciones para ir a su información:</p>
+            <div class="acceso-rapido-grid" id="acceso-rapido-talleres"></div>
+        </div>
+
         <h2 class="section-title">
             <span class="titulo-icono" aria-hidden="true">📅</span>
             <span>Catálogo de Talleres y Devocionales — Seleccione una opción para ver detalles o más abajo para agendar</span>
@@ -995,7 +1050,7 @@
             asistentes: "Todos los Hombres y Mujeres Jóvenes, junto con sus líderes, los que puedan asistir. Por supuesto serán bienvenidos si lo desean.",
             nota: ""
         },
-                {
+        {
             titulo: "Mi Plan. Misioneros Retornados — Una guía y ayuda para el exmisionero",
             modalidad: "Preferentemente presencial pero podría ser Online",
             imagen: "./Mi-Plan.png",
@@ -1017,7 +1072,6 @@
             asistentes: "Líderes de Autosuficiencia y el liderazgo que lo desee.",
             nota: ""
         }
-
     ];
 
     function escaparHTML(texto) {
@@ -1051,6 +1105,23 @@
             }
             panelObjetivo.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
+    }
+
+    // Desplaza suavemente hasta la tarjeta elegida y la resalta unos instantes
+    function irATaller(indice) {
+        const tarjeta = document.getElementById("taller-card-" + indice);
+        if (!tarjeta) return;
+
+        document.querySelectorAll(".card.card-destacada").forEach(c => {
+            c.classList.remove("card-destacada");
+        });
+
+        tarjeta.scrollIntoView({ behavior: "smooth", block: "start" });
+        tarjeta.classList.add("card-destacada");
+
+        setTimeout(() => {
+            tarjeta.classList.remove("card-destacada");
+        }, 1800);
     }
 
     // Visor interno de presentaciones
@@ -1147,15 +1218,31 @@
 
     function renderizarCatalogo() {
         const contenedor = document.getElementById("catalogo");
+        const accesoRapido = document.getElementById("acceso-rapido-talleres");
         contenedor.innerHTML = "";
+        if (accesoRapido) {
+            accesoRapido.innerHTML = "";
+        }
 
-        talleres.forEach(t => {
+        talleres.forEach((t, indice) => {
+            if (accesoRapido) {
+                const btnAtajo = document.createElement("button");
+                btnAtajo.type = "button";
+                btnAtajo.className = "btn-ir-taller";
+                btnAtajo.textContent = t.titulo;
+                btnAtajo.addEventListener("click", function () {
+                    irATaller(indice);
+                });
+                accesoRapido.appendChild(btnAtajo);
+            }
+
             const notaHTML = t.nota
                 ? `<div class="nota-especial">${escaparHTML(t.nota)}</div>`
                 : "";
 
             const tarjeta = document.createElement("div");
             tarjeta.className = "card";
+            tarjeta.id = "taller-card-" + indice;
             tarjeta.innerHTML = `
                 <div class="card-img-wrap">
                     <img class="card-img" src="${escaparHTML(t.imagen)}" alt="${escaparHTML(t.imagenAlt)}" loading="lazy">
