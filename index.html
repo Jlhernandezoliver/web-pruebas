@@ -261,7 +261,6 @@
             font-size: 0.88rem;
             font-weight: 600;
             line-height: 1.3;
-            text-align: left;
             cursor: pointer;
             transition: all 0.18s ease;
             display: flex;
@@ -362,30 +361,53 @@
             margin-bottom: 0.75rem;
         }
         .card h3 {
-            margin: 0 0 0.9rem 0;
+            margin: 0 0 0.75rem 0;
             color: var(--primary);
             font-size: 1.18rem;
             line-height: 1.35;
         }
         .card p {
             margin: 0.45rem 0;
-            font-size: 0.91rem;
+            font-size: 0.92rem;
             color: var(--text);
         }
         .card strong {
             color: #102433;
         }
+        .card-acciones {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .btn-detalles {
+            width: 100%;
+            background-color: var(--accent);
+            color: var(--primary);
+            border: 1px solid #b5d5e6;
+            padding: 0.7rem 0.95rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.3;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-detalles:hover {
+            background-color: #cce6f4;
+            border-color: var(--secondary);
+            color: #002d42;
+        }
         .nota-especial {
             background-color: #fff9eb;
             border-left: 3px solid #e6a82e;
             border-radius: 0 6px 6px 0;
-            padding: 0.6rem 0.75rem;
-            font-size: 0.84rem;
+            padding: 0.65rem 0.85rem;
+            font-size: 0.88rem;
             color: #5a4310;
-            margin-top: 0.85rem;
+            margin-top: 0.95rem;
         }
         .btn-reservar {
-            margin-top: 1.35rem;
             width: 100%;
             background-color: var(--primary);
             color: white;
@@ -490,7 +512,7 @@
             background-color: var(--secondary);
         }
 
-        /* Modal / Formulario */
+        /* Modal / Formulario y Caja de Detalles Completa */
         .modal {
             display: none;
             position: fixed;
@@ -510,8 +532,26 @@
             border-radius: 12px;
             width: 100%;
             max-width: 490px;
+            max-height: 90vh;
+            overflow-y: auto;
             position: relative;
             box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+        }
+        .modal-detalles-content {
+            max-width: 640px;
+            border-top: 5px solid var(--primary);
+        }
+        .modal-detalles-content h3 {
+            margin: 0.25rem 2rem 1rem 0;
+            color: var(--primary);
+            font-size: 1.32rem;
+            line-height: 1.3;
+        }
+        .modal-detalles-content p {
+            margin: 0.7rem 0;
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: var(--text);
         }
         .close {
             position: absolute;
@@ -634,7 +674,6 @@
     <section class="noticias-box" aria-labelledby="titulo-noticias">
         <h2 id="titulo-noticias" class="noticias-header">NOTICIAS / NUEVA INFORMACIÓN:</h2>
         <div id="contenedor-noticias" class="noticias-contenido">
-            <!-- Este contenido se actualizará automáticamente cuando conectes NOTICIAS_SCRIPT_URL -->
             <p style="margin: 0; color: var(--muted);">
                 Espacio reservado para comunicados, avisos y novedades de Autosuficiencia y Bienestar.
             </p>
@@ -704,7 +743,7 @@
 
         <h2 class="section-title">
             <span class="titulo-icono" aria-hidden="true">📅</span>
-            <span>Catálogo de Talleres y Devocionales — Seleccione una opción para ver detalles o más abajo para agendar</span>
+            <span>Catálogo de Talleres y Devocionales — Seleccione una opción para ver detalles o agendar</span>
         </h2>
         <div class="grid" id="catalogo"></div>
     </section>
@@ -876,6 +915,20 @@
 
 </div>
 
+<!-- MODAL DE DETALLES COMPLETOS DEL TALLER -->
+<div class="modal" id="modalDetalles" role="dialog" aria-modal="true" aria-labelledby="detallesTitulo">
+    <div class="modal-content modal-detalles-content">
+        <span class="close" onclick="cerrarDetalles()">&times;</span>
+        <span class="badge" id="detallesModalidad"></span>
+        <h3 id="detallesTitulo"></h3>
+        <div id="detallesCuerpo"></div>
+        <div class="card-acciones" style="margin-top: 1.5rem;">
+            <button type="button" class="btn-reservar" id="btnReservarDesdeDetalles">Proponer Fecha y Capilla</button>
+            <button type="button" class="btn-detalles" onclick="cerrarDetalles()">Cerrar detalles</button>
+        </div>
+    </div>
+</div>
+
 <!-- VISOR MODAL DE PRESENTACIONES -->
 <div id="visorPresentacion" class="visor-presentacion-modal" role="dialog" aria-modal="true" aria-labelledby="tituloVisorPresentacion">
     <div class="visor-presentacion-caja">
@@ -925,7 +978,7 @@
     // URL ACTUAL DE GOOGLE APPS SCRIPT PARA FECHAS Y CAPILLAS (FUNCIONANDO)
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBf-pHZvgG-mf_TcBQZMvGSFLnJbOtSPV3P6urGVD4t4ww-JVBqXG8tviD-pEhpymQOw/exec";
 
-    // URL FUTURA DE GOOGLE APPS SCRIPT PARA NOTICIAS / NUEVA INFORMACIÓN
+    // URL DE GOOGLE APPS SCRIPT PARA NOTICIAS / NUEVA INFORMACIÓN
     const NOTICIAS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpWs8VOar2Qr_L5UZyndmy739xepp09kytPrvxxjgD2qIR4TFX_Lq3_DN-m_-wkmZe/exec";
 
     const talleres = [
@@ -934,6 +987,7 @@
             modalidad: "Únicamente presencial",
             imagen: "./busqueda-de-empleo.png",
             imagenAlt: "Búsqueda de Empleo",
+            resumen: "Proporcionar a los asistentes técnicas y recursos para acceder a las opciones de empleo.",
             proposito: "Proporcionar a los asistentes técnicas y recursos para acceder a las opciones de empleo. Conocer las estrategias de la competencia laboral, cómo elaborar un buen currículum, una presentación personal productiva y conseguir una entrevista adecuada. Este taller no suple el Grupo (curso) Buscar un mejor empleo de doce semanas, de hecho, este debe realizarse igualmente.",
             duracion: "Taller empleo: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
             beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo para la Educación reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
@@ -945,6 +999,7 @@
             modalidad: "Únicamente presencial",
             imagen: "./orientacion-academica.png",
             imagenAlt: "Orientación Académica",
+            resumen: "Mostrar a los jóvenes adultos las posibilidades y opciones académicas, costos y trámites (Universidades, Centros de formación).",
             proposito: "Mostrar a los jóvenes adultos las posibilidades y opciones académicas, costos y trámites (Universidades, Centros de formación). Mostrar la fe como motivo de acción y la confianza en el Señor a través de la obediencia.",
             duracion: "Taller Educación y Orientación: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
             beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
@@ -956,6 +1011,7 @@
             modalidad: "Únicamente presencial",
             imagen: "./byu-pathway.png",
             imagenAlt: "Byu-pathway",
+            resumen: "Mostrar las opciones y posibilidades del programa BYU Pathway.",
             proposito: "Mostrar las opciones y posibilidades del programa BYU Pathway. Conocer los procesos, diferentes titulaciones y certificados disponibles, su utilidad y las posibilidades de convalidación.",
             duracion: "10:00 a 14:00 (4 horas).",
             beneficios: "Ideal para quien desee estudiar una carrera universitaria más económica a través de BYU-Idaho; muy válida para encontrar empleo y servir de puente a otra universidad.",
@@ -967,6 +1023,7 @@
             modalidad: "Preferentemente presencial, pero podría ser Online",
             imagen: "./bienestar-y-autosuficiencia.png",
             imagenAlt: "Bienestar y Autosuficiencia",
+            resumen: "Mostrar todos los recursos disponibles para el Bienestar y la Autosuficiencia de los miembros.",
             proposito: "Mostrar todos los recursos disponibles para el Bienestar y la Autosuficiencia de los miembros: cómo se desarrollan, tiempos, quiénes los llevan a cabo, en qué consisten y a qué perfil de ayuda va mejor cada uno.",
             duracion: "1 hora y media.",
             beneficios: "Conocer en detalle los recursos disponibles para el bienestar y la autosuficiencia de miembros y amigos, y reconocer su capacidad de ayuda.",
@@ -978,6 +1035,7 @@
             modalidad: "Presencial o Online",
             imagen: "./plan-de-autosuficiencia.png",
             imagenAlt: "Plan de Autosuficiencia y Guía del Obispo",
+            resumen: "Mostrar y enseñar cómo utilizar los dos formularios: 'Plan de Autosuficiencia' y 'Guía del obispo para el Plan de Autosuficiencia'.",
             proposito: "Mostrar y enseñar cómo utilizar los dos formularios: 'Plan de Autosuficiencia' y 'Guía del obispo para el Plan de Autosuficiencia', tratando ejemplos prácticos de su uso tanto por el liderazgo como por los miembros necesitados.",
             duracion: "1 hora y media.",
             beneficios: "Los líderes del Barrio (Obispo, Pte. de Cuórum y Pta. Sociedad de Socorro) reconocen la importancia de estos formularios y cómo hacer un seguimiento eficaz.",
@@ -989,6 +1047,7 @@
             modalidad: "Únicamente presencial",
             imagen: "./emergencia.png",
             imagenAlt: "Emergencia y Mochila 72 horas",
+            resumen: "Aprender a elaborar un Plan de Emergencia Familiar, de Barrio y de Estaca.",
             proposito: "Aprender a elaborar un Plan de Emergencia Familiar, de Barrio y de Estaca. Preparar planes de evacuación, formar comités adecuados a la zona geográfica y ver ejemplos de mochilas de 72 horas según cada unidad familiar.",
             duracion: "2 horas.",
             beneficios: "Concienciar a los miembros sobre la necesidad de tener un Plan, siguiendo el consejo de las Autoridades Generales de la Iglesia y de las autoridades civiles de la Comunidad Europea.",
@@ -1000,6 +1059,7 @@
             modalidad: "Únicamente presencial",
             imagen: "./especialistas-de-autosuficiencia.png",
             imagenAlt: "Especialistas de Autosuficiencia",
+            resumen: "Mostrar con sumo detalle las responsabilidades de los Especialistas de Autosuficiencia de Barrio y Estaca.",
             proposito: "Mostrar con sumo detalle las responsabilidades de los Especialistas de Autosuficiencia de Barrio y Estaca, y cómo pueden ayudar y colaborar con el liderazgo y con el Consejo de Barrio.",
             duracion: "1 hora y media.",
             beneficios: "Conocer las asignaciones y cómo gestionarlas. Sentirse realizado viendo que a través de su conocimiento muchos pueden ser ayudados y consolados.",
@@ -1011,6 +1071,7 @@
             modalidad: "Presencial o Online",
             imagen: "./fpe.png",
             imagenAlt: "fpe",
+            resumen: "Mostrar a los miembros el proceso, detalles y requisitos para optar a solicitar el préstamo del Fondo Perpetuo para la Educación.",
             proposito: "Mostrar a los miembros el proceso, detalles y requisitos para optar a solicitar el préstamo del Fondo Perpetuo para la Educación.",
             duracion: "1 hora.",
             beneficios: "Conocer las posibilidades de obtener el Fondo Perpetuo para la Educación y utilizarlo en su educación académica profesional para alcanzar un mejor o nuevo empleo.",
@@ -1022,6 +1083,7 @@
             modalidad: "Únicamente presencial",
             imagen: "./Feria-autosuficiencia.png",
             imagenAlt: "Feria de Autosuficiencia",
+            resumen: "Dar a conocer en una manera distendida y cercana los recursos disponibles de Autosuficiencia a todos los miembros y amigos.",
             proposito: "Dar a conocer en una manera distendida y cercana los recursos disponibles de Autosuficiencia a todos los miembros y amigos. Con los especialistas de Estaca/Distrito, Barrio/Rama y colaboración de los misioneros de Servicio Humanitario y Autosuficiencia.",
             duracion: "Es variable dependiendo de la membresía de la unidad y el día elegido, puede ser un sábado por la mañana o por la tarde, un día festivo, o bien a la vez como parte o adjunta a otra reunión programada para los miembros, aunque no tenga que ver con autosuficiencia. Podría durar alrededor de tres horas.",
             beneficios: "Los miembros y amigos pueden acercarse a las mesas de información y hacer todo tipo de preguntas individuales acerca de los planes, cursos, clases, programas y procesos de los recursos de autosuficiencia. Podrán inclusive rellenar en ese momento, con la ayuda de los especialistas, sus solicitudes de FPE y BYU Pathway si ya reúnen todo lo necesario, o informarse de los requisitos.",
@@ -1033,6 +1095,7 @@
             modalidad: "Únicamente presencial",
             imagen: "./Solo-sirve.png",
             imagenAlt: "Voluntariado de Amor SirveAhora",
+            resumen: "Mostrar los valores del voluntariado basándonos en el ejemplo del Salvador y las oportunidades de servicio.",
             proposito: "Con los especialistas locales, mostrar los valores del voluntariado basándonos en el ejemplo del Salvador. Dar a conocer las oportunidades que tenemos de servicio a las personas discapacitadas, vulnerables o necesitadas en alguna manera, tanto a niños como mayores. Colaborar con Instituciones, Fundaciones, ONG. Mostrar el programa “SirveAhora” y las posibilidades que tenemos de ayudar en ocasiones tanto puntuales como prolongadas, dependiendo siempre de la disponibilidad de quien se interese por ello.",
             duracion: "Es variable dependiendo de la membresía de la unidad y el día elegido, puede ser un sábado por la mañana o por la tarde, un día festivo, o bien a la vez como parte o adjunta a otra reunión programada para los miembros, aunque no tenga que ver con autosuficiencia. Podría durar alrededor de dos horas.",
             beneficios: "Ser voluntario, o participar de un grupo de voluntarios, transforma nuestro corazón llenándolo de compasión y amor por muchos hijos de Dios desfavorecidos a causa de su discapacidad o vulnerabilidad. Podemos ayudar a niños, jóvenes, adultos con una visita, una ayuda puntual directa, que reciban el amor del Salvador a través nuestro.",
@@ -1044,6 +1107,7 @@
             modalidad: "Únicamente presencial",
             imagen: "./Autosuficiencia-jovenes.png",
             imagenAlt: "Soy y seré Autosuficiente Hombres y Mujeres Jóvenes",
+            resumen: "Enseñar a los jóvenes la importancia de la Autosuficiencia como parte de su preparación para el futuro.",
             proposito: "Enseñar a los jóvenes la importancia de la Autosuficiencia como parte de su preparación para el futuro, a través de juegos, experiencias, participación e interacción en proyectos temporales mezclando las enseñanzas del Plan de Salvación con los desafíos de la vida en el día a día. Se tratará la autosuficiencia en el futuro como misioneros, además de en sus decisiones académicas, profesionales y laborales.",
             duracion: "Una hora y media.",
             beneficios: "Los jóvenes pueden aprender a entender la autosuficiencia como un propósito, no como un desafío. Enseñar que al ser autosuficiente, será también un deber ayudar a otros a serlo, a través del servicio.",
@@ -1055,6 +1119,7 @@
             modalidad: "Preferentemente presencial pero podría ser Online",
             imagen: "./Mi-Plan.png",
             imagenAlt: "Mi Plan Misioneros Retornados",
+            resumen: "Mostrar cómo el programa Mi Plan puede ayudar al exmisionero a superar los desafíos de una nueva vida tras su tiempo misional.",
             proposito: "Este Devocional trata de mostrar la importancia para el exmisionero que siga manteniendo entereza y perseverancia. Enseñar que el programa Mi Plan puede ayudarles a superar los desafíos de una nueva vida tras su tiempo misional, mostrándoles los recursos y oportunidades que el Señor ha preparado para ellos al regreso de su servicio venciendo el desánimo y la oposición.",
             duracion: "Una hora y media.",
             beneficios: "Los exmisioneros pueden sentirse acogidos y apoyados. Reconocer que el Salvador Jesucristo sigue cuidando de cada uno de ellos, al igual que lo hizo en su tiempo misional. Establecer un plan personal y recibir ayuda para conseguir sus objetivos.",
@@ -1066,10 +1131,23 @@
             modalidad: "Online",
             imagen: "./Ayuda-social.png",
             imagenAlt: "Ayudas sociales",
+            resumen: "Ayudar a los líderes a recopilar un listado de ayudas sociales, gubernamentales, comunitarias y locales.",
             proposito: "Alentar la responsabilidad personal y familiar: El Manual General 24.4.1 dice lo siguiente: “Antes de proporcionar ayuda de la Iglesia, el obispo (u otro líder o miembro que él asigne) repasa con el miembro los recursos que este utilice para satisfacer sus propias necesidades. Esa persona podría sugerir al miembro otros recursos que pudiera considerar, incluyendo recursos del Gobierno o de la comunidad”. Basándonos en este principio del Manual General, esta clase trata de ayudar a los líderes de Autosuficiencia y al liderazgo de la unidad, a cómo recopilar un listado de ayudas sociales, gubernamentales, comunitarias, locales y de entidades reconocidas, a través de mostrar rutas digitales y ejemplos con experiencias que han tenido éxito en su labor.",
             duracion: "Entre 30 y 45 m.",
             beneficios: "Los líderes de Autosuficiencia y el liderazgo con responsabilidades de Ministración podrán obtener, bajo la dirección del Obispo / Pte. Rama, opciones de acceso a las ayudas sociales con las cuales poder beneficiar a los miembros con necesidades, especialmente cuando son inminentes o urgentes.",
             asistentes: "Líderes de Autosuficiencia y el liderazgo que lo desee.",
+            nota: ""
+        },
+        {
+            titulo: "Un rato de Diálogo: El Bienestar y la Autosuficiencia en el hogar.",
+            modalidad: "Presencial o Online",
+            imagen: "./dialogo-hogar.png",
+            imagenAlt: "Un rato de Diálogo: El Bienestar y la Autosuficiencia en el hogar",
+            resumen: "No es una clase, no hay un maestro, es un diálogo donde todos aprenden y comparten sobre Bienestar y Autosuficiencia en el hogar.",
+            proposito: "Conversar con apertura para entender e integrar perspectivas. Se podrán variar temas para cada reunión que se haga, pero siempre basados en el Bienestar y la Autosuficiencia para el hogar y la familia.",
+            duracion: "1 hora.",
+            beneficios: "No es una clase, no hay un maestro, es un diálogo donde todos aprenden y comparten. Adquirir un aprendizaje compartido, intercambiando impresiones, experiencias y desafíos. Construir cada uno sus metas personales.",
+            asistentes: "Todos los miembros adultos que lo deseen.",
             nota: ""
         }
     ];
@@ -1096,7 +1174,6 @@
         paneles.forEach(p => p.classList.remove("visible"));
         botones.forEach(b => b.classList.remove("activo"));
 
-        // Si no estaba abierto, lo abrimos y marcamos su botón activo
         if (!yaEstabaVisible) {
             panelObjetivo.classList.add("visible");
             const botonActivo = document.querySelector(`.btn-seccion[data-panel="${panelId}"]`);
@@ -1124,6 +1201,39 @@
         }, 1800);
     }
 
+    // Abre la caja con TODOS los detalles del taller
+    function abrirDetalles(indice) {
+        const t = talleres[indice];
+        if (!t) return;
+
+        document.getElementById("detallesModalidad").textContent = t.modalidad || "";
+        document.getElementById("detallesTitulo").textContent = t.titulo || "";
+
+        const notaHTML = t.nota
+            ? `<div class="nota-especial">${escaparHTML(t.nota)}</div>`
+            : "";
+
+        document.getElementById("detallesCuerpo").innerHTML = `
+            <p>📋 <strong>Propósito:</strong> ${escaparHTML(t.proposito)}</p>
+            <p>🕒 <strong>Duración:</strong> ${escaparHTML(t.duracion)}</p>
+            <p>🎯 <strong>Beneficios:</strong> ${escaparHTML(t.beneficios)}</p>
+            <p>👥 <strong>Quiénes asisten:</strong> ${escaparHTML(t.asistentes)}</p>
+            ${notaHTML}
+        `;
+
+        const btnReservar = document.getElementById("btnReservarDesdeDetalles");
+        btnReservar.onclick = function () {
+            cerrarDetalles();
+            abrirModal(t.titulo);
+        };
+
+        document.getElementById("modalDetalles").style.display = "flex";
+    }
+
+    function cerrarDetalles() {
+        document.getElementById("modalDetalles").style.display = "none";
+    }
+
     // Visor interno de presentaciones
     function abrirVisorPresentacion(urlPreview, titulo) {
         document.getElementById("tituloVisorPresentacion").textContent = titulo || "Presentación";
@@ -1136,14 +1246,12 @@
         document.getElementById("iframePresentacion").src = "";
     }
 
-    // Función preparada para cargar noticias desde Google Sheets / Apps Script en el futuro
     function formatearFechaES(valorFecha) {
         if (!valorFecha) return "";
 
         let fechaObj = null;
         const texto = String(valorFecha).trim();
 
-        // Si viene en formato dd/MM/yyyy o d/M/yyyy
         const matchDMY = texto.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
         if (matchDMY) {
             const dia = Number(matchDMY[1]);
@@ -1151,7 +1259,6 @@
             const anio = Number(matchDMY[3]);
             fechaObj = new Date(anio, mes, dia);
         } else {
-            // Si viene en otro formato (como "Fri Dec 11 2026 00:00:00 GMT+0100..." o ISO)
             const parseada = new Date(texto);
             if (!isNaN(parseada.getTime())) {
                 fechaObj = parseada;
@@ -1170,7 +1277,6 @@
         }).format(fechaObj);
     }
 
-    // Función preparada para cargar noticias desde Google Sheets / Apps Script
     function cargarNoticias() {
         const contenedor = document.getElementById("contenedor-noticias");
         if (!NOTICIAS_SCRIPT_URL) return;
@@ -1236,10 +1342,7 @@
                 accesoRapido.appendChild(btnAtajo);
             }
 
-            const notaHTML = t.nota
-                ? `<div class="nota-especial">${escaparHTML(t.nota)}</div>`
-                : "";
-
+            const textoBreve = t.resumen || t.proposito;
             const tarjeta = document.createElement("div");
             tarjeta.className = "card";
             tarjeta.id = "taller-card-" + indice;
@@ -1251,18 +1354,23 @@
                     <div>
                         <span class="badge">${escaparHTML(t.modalidad)}</span>
                         <h3>${escaparHTML(t.titulo)}</h3>
-                        <p>📋 <strong>Propósito:</strong> ${escaparHTML(t.proposito)}</p>
+                        <p>📋 <strong>En breve:</strong> ${escaparHTML(textoBreve)}</p>
                         <p>🕒 <strong>Duración:</strong> ${escaparHTML(t.duracion)}</p>
-                        <p>🎯 <strong>Beneficios:</strong> ${escaparHTML(t.beneficios)}</p>
-                        <p>👥 <strong>Quiénes asisten:</strong> ${escaparHTML(t.asistentes)}</p>
-                        ${notaHTML}
                     </div>
-                    <button type="button" class="btn-reservar">
-                        Proponer Fecha y Capilla
-                    </button>
+                    <div class="card-acciones">
+                        <button type="button" class="btn-detalles">
+                            Si le interesa esta opción, entre aquí para conocer más detalles
+                        </button>
+                        <button type="button" class="btn-reservar">
+                            Proponer Fecha y Capilla
+                        </button>
+                    </div>
                 </div>
             `;
 
+            tarjeta.querySelector(".btn-detalles").addEventListener("click", function () {
+                abrirDetalles(indice);
+            });
             tarjeta.querySelector(".btn-reservar").addEventListener("click", function () {
                 abrirModal(t.titulo);
             });
@@ -1285,6 +1393,10 @@
         if (event.target === modal) {
             cerrarModal();
         }
+        const modalDetalles = document.getElementById("modalDetalles");
+        if (event.target === modalDetalles) {
+            cerrarDetalles();
+        }
         const visor = document.getElementById("visorPresentacion");
         if (event.target === visor) {
             cerrarVisorPresentacion();
@@ -1294,6 +1406,7 @@
     window.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
             cerrarModal();
+            cerrarDetalles();
             cerrarVisorPresentacion();
         }
     });
